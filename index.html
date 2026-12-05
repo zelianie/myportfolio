@@ -1,127 +1,210 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Portfolio</title>
-
-    <meta name="viewport"
-    content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
 
     <style>
-        body {
+        * {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(
-                135deg,
-                #ffc0cb,
-                #ffe4ec,
-                #ffb6c1
-            );
-            color: #333;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
-        .container {
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f6;
+            color: #4a3040;
+        }
+
+        header {
+            background: #f8b8d0;
+            padding: 20px;
             text-align: center;
-            padding: 30px 15px;
+        }
+
+        header h1 {
+            color: #8e2458;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8e2458;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ffe0ec, #f8b8d0);
+            padding: 80px 20px;
+        }
+
+        .hero h2 {
+            font-size: 35px;
+            color: #8e2458;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #d94f91;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #b83275;
         }
 
         .card {
             background: white;
-            max-width: 400px;
-            margin: auto;
-            padding: 30px 20px;
-            border-radius: 25px;
-            box-shadow: 0 10px 30px
-            rgba(255, 20, 147, 0.2);
-        }
-
-        h1 {
-            color: #ff1493;
+            padding: 25px;
+            margin: 15px auto;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px #f3c5da;
         }
 
         h2 {
-            color: #d63384;
-        }
-
-        .skills {
-            margin: 20px 0;
-        }
-
-        .skill {
-            display: inline-block;
-            background: #ffe4ec;
-            color: #d63384;
-            padding: 8px 12px;
-            margin: 5px;
-            border-radius: 20px;
-        }
-
-        button {
-            background: #ff69b4;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 25px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            background: #ff1493;
-            transform: scale(1.05);
-        }
-
-        .projects {
-            margin-top: 25px;
+            color: #c43c83;
+            margin-bottom: 20px;
         }
 
         footer {
-            margin-top: 30px;
-            color: #8e4164;
+            background: #f8b8d0;
+            text-align: center;
+            padding: 20px;
+            color: #8e2458;
         }
     </style>
 </head>
-
 <body>
 
-<div class="container">
+    <header>
+        <h1>♡ My Portfolio ♡</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <div class="card">
+    <section class="hero" id="home">
+        <h2>Hello, I'm Rochel!</h2>
+        <p>Welcome to my personal portfolio website.</p>
+        <p>BS Information Technology Student | Aspiring Web Developer</p>
+        <a href="#about" class="btn">Discover More ♡</a>
+    </section>
 
-        <h1>My Portfolio 🌷</h1>
+    <section id="about">
+        <h2>About Me ♡</h2>
+        <div class="card">
+            <p>
+                Hi! I'm Rochel, a Bachelor of Science in Information
+                Technology student at Golden State College.
+            </p>
+            <br>
+            <p>
+                I am a beginner in web development who enjoys learning
+                HTML, CSS, and programming. My goal is to improve my
+                skills and create beautiful and useful websites.
+            </p>
+        </div>
+    </section>
 
-        <h2>Hello, I'm a BSIT Student!</h2>
+    <section id="skills">
+        <h2>My Skills ♡</h2>
 
-        <p>
-            I am learning web development
-            and creating beautiful websites.
-        </p>
+        <div class="card">
+            <p>♡ HTML</p>
+            <br>
+            <p>♡ CSS</p>
+            <br>
+            <p>♡ Basic Computer Skills</p>
+            <br>
+            <p>♡ Communication</p>
+            <br>
+            <p>♡ Teamwork</p>
+            <br>
+            <p>♡ Time Management</p>
+        </div>
+    </section>
+        <section id="services">
+        <h2>My Services ♡</h2>
 
-        <h2>My Skills</h2>
-
-        <div class="skills">
-            <span class="skill">HTML</span>
-            <span class="skill">CSS</span>
-            <span class="skill">Programming</span>
+        <div class="card">
+            <h3>♡ Simple Website Design</h3>
+            <p>Creating simple and cute websites using HTML and CSS.</p>
         </div>
 
-        <div class="projects">
-            <h2>My Projects</h2>
-            <p>🌸 Personal Profile Website</p>
-            <p>🌸 Pink Portfolio Design</p>
+        <div class="card">
+            <h3>♡ Portfolio Website</h3>
+            <p>Designing personal portfolio websites for beginners.</p>
         </div>
 
-        <button onclick="alert('Thank you for visiting!')">
-            Contact Me
-        </button>
+        <div class="card">
+            <h3>♡ Basic Webpage Editing</h3>
+            <p>Improving the layout, colors, and appearance of webpages.</p>
+        </div>
+    </section>
 
-    </div>
+    <section id="projects">
+        <h2>My Projects ♡</h2>
+
+        <div class="card">
+            <h3>Personal Portfolio Website</h3>
+            <p>A personal website created using HTML and CSS.</p>
+            <p><strong>Status:</strong> Beginner Project</p>
+        </div>
+
+        <div class="card">
+            <h3>Pink Landing Page</h3>
+            <p>A simple aesthetic landing page design.</p>
+            <p><strong>Status:</strong> Practice Project</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me ♡</h2>
+
+        <div class="card">
+            <p>Thank you for visiting my portfolio!</p>
+            <br>
+            <p>Feel free to contact me for inquiries.</p>
+            <br>
+            <a href="https://m.me/YOUR_MESSENGER_USERNAME"
+               class="btn">
+               Message Me ♡
+            </a>
+        </div>
+    </section>
 
     <footer>
-        <p>Made with love and code 💗</p>
+        <p>♡ Created by Rochel ♡</p>
+        <p>© 2026 My Personal Portfolio</p>
     </footer>
 
-</div>
-
 </body>
-</html>
+    </html>
