@@ -1,210 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Girl Behind the Unknown ♡</title>
+  <meta name="description" content="A little corner of creativity, curiosity, and code.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+    :root {
+      --pink: #f4b8d2;
+      --rose: #d987ad;
+      --text: #5e4052;
+      --muted: #896b7d;
+      --glass: rgba(255, 250, 253, 0.76);
+      --border: rgba(255, 255, 255, 0.72);
+    }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #fff0f6;
-            color: #4a3040;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background-image:
+        linear-gradient(rgba(255,235,246,0.45), rgba(255,240,248,0.65)),
+        url("./Screenshot_20261206-073558~2.jpg");
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
 
-        header {
-            background: #f8b8d0;
-            padding: 20px;
-            text-align: center;
-        }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 15% 20%, rgba(255,255,255,.38), transparent 35%),
+                  radial-gradient(circle at 85% 75%, rgba(255,214,235,.30), transparent 35%);
+      pointer-events: none;
+      z-index: -1;
+    }
 
-        header h1 {
-            color: #8e2458;
-        }
+    a { color: inherit; text-decoration: none; }
+    .nav {
+      width: min(1100px, 92%);
+      margin: 22px auto 0;
+      padding: 13px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255, 250, 253, .78);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 35px rgba(157, 91, 128, .10);
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+    }
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #b66d93;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: .88rem; }
+    .nav-links a { transition: color .25s ease; }
+    .nav-links a:hover { color: #c66f9c; }
 
-        nav {
-            margin-top: 15px;
-        }
+    .wrap { width: min(1000px, 90%); margin: auto; }
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 80px 0 65px;
+    }
+    .hero-card {
+      max-width: 760px;
+      padding: clamp(28px, 6vw, 58px);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 55px rgba(157, 91, 128, .14);
+      animation: fadeUp .9s ease both;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 15px;
+      margin-bottom: 20px;
+      border-radius: 30px;
+      background: rgba(244, 184, 210, .30);
+      color: #a45e83;
+      font-size: .82rem;
+      letter-spacing: .08em;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.25; }
+    h1 { font-size: clamp(2.5rem, 8vw, 5rem); color: #a85f87; margin-bottom: 18px; }
+    .hero p { max-width: 580px; margin: 0 auto; color: var(--muted); font-size: 1.05rem; }
+    .btns { margin-top: 28px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: .9rem;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 9px 20px rgba(174, 101, 140, .18); }
+    .btn-primary { background: linear-gradient(135deg, #e7a9c8, #d98db4); color: white; }
+    .btn-soft { background: rgba(255,255,255,.8); color: #a45e83; border: 1px solid #f2d6e4; }
 
-        nav a {
-            text-decoration: none;
-            color: #8e2458;
-            margin: 10px;
-            font-weight: bold;
-        }
+    section { padding: 30px 0 70px; scroll-margin-top: 100px; }
+    .section-head { text-align: center; margin-bottom: 28px; }
+    .section-head .eyebrow { margin-bottom: 10px; }
+    h2 { font-size: clamp(2rem, 5vw, 3rem); color: #a85f87; }
+    .section-head p { color: var(--muted); margin-top: 8px; }
+    .panel {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(22px, 4vw, 36px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 35px rgba(157, 91, 128, .10);
+    }
+    .about-text { max-width: 760px; margin: auto; text-align: center; color: var(--muted); }
+    .about-text p + p { margin-top: 14px; }
+    .sparkle { color: #d987ad; }
 
-        section {
-            padding: 50px 20px;
-            text-align: center;
-        }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .item {
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 22px;
+      padding: 23px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .item:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(157, 91, 128, .12); }
+    .item .icon { font-size: 1.55rem; margin-bottom: 8px; }
+    .item h3 { font-size: 1.25rem; color: #a85f87; margin-bottom: 7px; }
+    .item p { color: var(--muted); font-size: .94rem; }
+    .skills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .skills-grid .item { text-align: center; padding: 20px 14px; }
 
-        .hero {
-            background: linear-gradient(135deg, #ffe0ec, #f8b8d0);
-            padding: 80px 20px;
-        }
+    .contact-box { text-align: center; }
+    .contact-box p { max-width: 580px; margin: 12px auto 0; color: var(--muted); }
+    .contact-note {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 9px 16px;
+      border-radius: 24px;
+      background: rgba(244,184,210,.28);
+      color: #a45e83;
+      font-size: .9rem;
+    }
+    footer { text-align: center; padding: 10px 0 30px; color: #98778a; font-size: .85rem; }
+    footer span { color: #d987ad; }
 
-        .hero h2 {
-            font-size: 35px;
-            color: #8e2458;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 25px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 25px;
-            background: #d94f91;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: bold;
-        }
-
-        .btn:hover {
-            background: #b83275;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            margin: 15px auto;
-            max-width: 500px;
-            border-radius: 20px;
-            box-shadow: 0 5px 15px #f3c5da;
-        }
-
-        h2 {
-            color: #c43c83;
-            margin-bottom: 20px;
-        }
-
-        footer {
-            background: #f8b8d0;
-            text-align: center;
-            padding: 20px;
-            color: #8e2458;
-        }
-    </style>
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 700px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 18px; }
+      .nav-links { gap: 13px; font-size: .82rem; }
+      .hero { min-height: auto; padding: 65px 0 50px; }
+      .hero-card { border-radius: 26px; }
+      .grid, .skills-grid { grid-template-columns: 1fr; }
+      section { padding-bottom: 52px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
+  <nav class="nav">
+    <a class="brand" href="#home">♡ little universe</a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
 
-    <header>
-        <h1>♡ My Portfolio ♡</h1>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#services">Services</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
-
-    <section class="hero" id="home">
-        <h2>Hello, I'm Rochel!</h2>
-        <p>Welcome to my personal portfolio website.</p>
-        <p>BS Information Technology Student | Aspiring Web Developer</p>
-        <a href="#about" class="btn">Discover More ♡</a>
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-card">
+        <span class="eyebrow">✧ not everything is meant to be revealed ✧</span>
+        <h1>The Girl<br>Behind the Unknown ♡</h1>
+        <p>A name, a few details, and a world you have yet to discover. Some things are shown… others are left to your imagination.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#about">Discover my world</a>
+          <a class="btn btn-soft" href="#projects">Explore my work</a>
+        </div>
+      </div>
     </section>
 
-    <section id="about">
-        <h2>About Me ♡</h2>
-        <div class="card">
-            <p>
-                Hi! I'm Rochel, a Bachelor of Science in Information
-                Technology student at Golden State College.
-            </p>
-            <br>
-            <p>
-                I am a beginner in web development who enjoys learning
-                HTML, CSS, and programming. My goal is to improve my
-                skills and create beautiful and useful websites.
-            </p>
-        </div>
+    <section class="wrap" id="about">
+      <div class="section-head">
+        <span class="eyebrow">✧ get to know me ✧</span>
+        <h2>A Glimpse, Not the Whole Story</h2>
+        <p>You only know what I choose to show. ♡</p>
+      </div>
+      <div class="panel about-text">
+        <p>I prefer to let a little curiosity speak before the details do. There is a story behind every quiet moment, every idea, and every little creation.</p>
+        <p>I keep some things private, some things in progress, and some things waiting for the right moment. If you are curious, you are already seeing the beginning.</p>
+        <p>There is more to discover… <span class="sparkle">✧</span></p>
+      </div>
     </section>
 
-    <section id="skills">
-        <h2>My Skills ♡</h2>
-
-        <div class="card">
-            <p>♡ HTML</p>
-            <br>
-            <p>♡ CSS</p>
-            <br>
-            <p>♡ Basic Computer Skills</p>
-            <br>
-            <p>♡ Communication</p>
-            <br>
-            <p>♡ Teamwork</p>
-            <br>
-            <p>♡ Time Management</p>
-        </div>
-    </section>
-        <section id="services">
-        <h2>My Services ♡</h2>
-
-        <div class="card">
-            <h3>♡ Simple Website Design</h3>
-            <p>Creating simple and cute websites using HTML and CSS.</p>
-        </div>
-
-        <div class="card">
-            <h3>♡ Portfolio Website</h3>
-            <p>Designing personal portfolio websites for beginners.</p>
-        </div>
-
-        <div class="card">
-            <h3>♡ Basic Webpage Editing</h3>
-            <p>Improving the layout, colors, and appearance of webpages.</p>
-        </div>
+    <section class="wrap" id="skills">
+      <div class="section-head">
+        <span class="eyebrow">✧ little talents ✧</span>
+        <h2>A Few Hidden Layers</h2>
+        <p>A glimpse—not the whole story. ♡</p>
+      </div>
+      <div class="grid skills-grid">
+        <article class="item">
+          <div class="icon">⌨️</div>
+          <h3>✧ The Unknown</h3>
+          <p>Some abilities are better left undisclosed… for now.</p>
+        </article>
+        <article class="item">
+          <div class="icon">🎀</div>
+          <h3>✧ Hidden Ideas</h3>
+          <p>There is always more happening behind the scenes.</p>
+        </article>
+        <article class="item">
+          <div class="icon">🧩</div>
+          <h3>✧ Quiet Potential</h3>
+          <p>Not every strength needs to be announced.</p>
+        </article>
+        <article class="item">
+          <div class="icon">🌷</div>
+          <h3>✧ Still Unfolding</h3>
+          <p>One chapter revealed; many more remain.</p>
+        </article>
+      </div>
     </section>
 
-    <section id="projects">
-        <h2>My Projects ♡</h2>
-
-        <div class="card">
-            <h3>Personal Portfolio Website</h3>
-            <p>A personal website created using HTML and CSS.</p>
-            <p><strong>Status:</strong> Beginner Project</p>
-        </div>
-
-        <div class="card">
-            <h3>Pink Landing Page</h3>
-            <p>A simple aesthetic landing page design.</p>
-            <p><strong>Status:</strong> Practice Project</p>
-        </div>
+    <section class="wrap" id="projects">
+      <div class="section-head">
+        <span class="eyebrow">✧ things in my world ✧</span>
+        <h2>Little Projects</h2>
+        <p>Every creation is a new chapter.</p>
+      </div>
+      <div class="grid">
+        <article class="item">
+          <div class="icon">🌸</div>
+          <h3>Personal Website</h3>
+          <p>A little online space shaped with creativity, soft colors, and a personal touch.</p>
+        </article>
+        <article class="item">
+          <div class="icon">💻</div>
+          <h3>Coding Journey</h3>
+          <p>Learning, experimenting, and collecting new skills one line at a time.</p>
+        </article>
+        <article class="item">
+          <div class="icon">🦋</div>
+          <h3>Creative Ideas</h3>
+          <p>Small concepts and designs inspired by imagination and everyday moments.</p>
+        </article>
+        <article class="item">
+          <div class="icon">✨</div>
+          <h3>More Coming Soon</h3>
+          <p>This is only the beginning. There are more little things on the way.</p>
+        </article>
+      </div>
     </section>
 
-    <section id="contact">
-        <h2>Contact Me ♡</h2>
-
-        <div class="card">
-            <p>Thank you for visiting my portfolio!</p>
-            <br>
-            <p>Feel free to contact me for inquiries.</p>
-            <br>
-            <a href="https://m.me/YOUR_MESSENGER_USERNAME"
-               class="btn">
-               Message Me ♡
-            </a>
-        </div>
+    <section class="wrap" id="contact">
+      <div class="section-head">
+        <span class="eyebrow">✧ say hello ✧</span>
+        <h2>Let's Connect</h2>
+      </div>
+      <div class="panel contact-box">
+        <h3>Thank you for visiting my little universe ♡</h3>
+        <p>Every visit means a little something. My social links will be added here soon—until then, keep a little wonder in your day.</p>
+        <span class="contact-note">♡ stay curious, stay lovely ♡</span>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <p>♡ Created by Rochel ♡</p>
-        <p>© 2026 My Personal Portfolio</p>
-    </footer>
-
+  <footer>Made with <span>♡</span> and a little imagination.</footer>
 </body>
     </html>
+              
